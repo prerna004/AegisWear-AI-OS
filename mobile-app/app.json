@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "AegisWear",
+    "slug": "aegis-enterprise-os",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FF3F6C"
+    },
+    "android": {
+      "package": "com.spark05.aegisenterpriseos",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FF3F6C"
+      },
+      "permissions": [
+        "INTERNET"
+      ]
+    },
+    "extra": {
+      "eas": {
+        "projectId": "471cd37d-1f52-4d8f-91eb-6c4ab9a2e1ee"
+      }
+    },
+    "owner": "spark05"
+  }
+}
