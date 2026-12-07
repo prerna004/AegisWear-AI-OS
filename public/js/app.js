@@ -305,6 +305,10 @@ const AegisApp = {
         this.currentTheme = this.currentTheme === 'light' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', this.currentTheme);
         document.documentElement.style.colorScheme = this.currentTheme;
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+            themeMeta.setAttribute('content', this.currentTheme === 'dark' ? '#0B0F19' : '#FF3F6C');
+        }
         try {
             localStorage.setItem('aegis-theme', this.currentTheme);
         } catch (e) {}

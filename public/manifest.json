@@ -1,18 +1,45 @@
 {
+  "id": "/",
   "name": "AegisWear: Fashion & E-Commerce AI Operating System",
   "short_name": "AegisWear",
   "description": "AI-Native Operating System for Fashion Brands, Wholesale Boutiques & Streetwear E-Commerce",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#EAEFF8",
   "theme_color": "#FF3F6C",
-  "orientation": "any",
+  "orientation": "portrait-primary",
+  "categories": ["business", "shopping", "productivity"],
   "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "shortcuts": [

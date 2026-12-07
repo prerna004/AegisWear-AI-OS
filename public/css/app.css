@@ -148,14 +148,25 @@
     display: block;
 }
 
+html, body {
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+}
+
 body {
     background-color: var(--clay-bg);
     color: var(--text-primary);
     font-family: var(--font-sans);
     overflow: hidden;
     height: 100vh;
+    height: 100dvh;
     width: 100vw;
     -webkit-font-smoothing: antialiased;
+}
+
+button, a, .clay-card-interactive, .nav-item, .mobile-dock-btn, .clay-btn-hero-pill, .persona-select-card {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* Scrollbars */
@@ -1626,13 +1637,15 @@ body.copilot-open .header-copilot-cta {
     }
 
     #module-content-area {
-        padding: 10px 12px calc(76px + env(safe-area-inset-bottom, 12px)) !important;
+        padding: 12px 12px calc(84px + env(safe-area-inset-bottom, 14px)) !important;
         overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior-y: contain !important;
     }
 
-    /* Mobile Header: Crisp, balanced & non-overflowing */
+    /* Mobile Header: Crisp, balanced & non-overflowing with Notch/Status-Bar Safe Area */
     .header-container-pad {
-        padding: 6px 10px 0 !important;
+        padding: max(6px, env(safe-area-inset-top)) 10px 0 !important;
     }
 
     .clay-header-bar {
@@ -1934,34 +1947,118 @@ body.copilot-open .header-copilot-cta {
         box-shadow: 2px 3px 8px rgba(255, 124, 99, 0.35) !important;
     }
 
-    /* Full width Copilot Drawer on Phone */
+    /* Full width Native Copilot Sheet on Phone */
     #copilot-drawer {
         width: 100vw !important;
         max-width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
         top: 0 !important;
         bottom: 0 !important;
-        border-radius: 24px 24px 0 0 !important;
-        z-index: 2000 !important;
+        border-radius: 0 !important;
+        border-left: none !important;
+        z-index: 2500 !important;
+    }
+    #copilot-header {
+        padding-top: max(14px, env(safe-area-inset-top)) !important;
+    }
+    #copilot-chips-bar::-webkit-scrollbar {
+        display: none !important;
+    }
+    #copilot-chips-bar {
+        scrollbar-width: none !important;
     }
 
-    /* Responsive grids & tables inside modules for mobile */
+    /* Prevent iOS/Android auto-zoom when focusing inputs */
+    input, select, textarea, .clay-input {
+        font-size: 16px !important;
+    }
+
+    /* Tactile native press feedback on touch devices */
+    .clay-btn:active,
+    .clay-btn-soft-circle:active,
+    .clay-btn-hero-pill:active,
+    .clay-card-interactive:active,
+    .persona-select-card:active {
+        transform: scale(0.96) !important;
+        transition: transform 0.1s ease !important;
+    }
+
+    /* Simple Guide Banner: Clean stacked mobile layout */
+    .simple-guide-banner {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 16px 14px !important;
+        gap: 12px !important;
+        border-radius: 20px !important;
+    }
+    .simple-guide-banner > button,
+    .simple-guide-banner > .clay-btn {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    /* Native Bottom-Sheet Modals on Phone */
+    .clay-modal-backdrop,
+    .myntra-login-backdrop {
+        align-items: flex-end !important;
+        padding: 0 !important;
+    }
+    .clay-modal-box,
+    .myntra-login-modal {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 90dvh !important;
+        overflow-y: auto !important;
+        border-radius: 26px 26px 0 0 !important;
+        padding: 20px 16px max(22px, env(safe-area-inset-bottom)) !important;
+        margin: 0 !important;
+        animation: mobileSheetSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    .myntra-login-modal {
+        padding: 0 0 max(16px, env(safe-area-inset-bottom)) !important;
+    }
+    .myntra-banner-header {
+        padding: 22px 18px 18px !important;
+    }
+
+    /* Responsive grids, flex cards & tables inside all modules for mobile */
     div[style*="grid-template-columns: repeat(4, 1fr)"] {
         grid-template-columns: repeat(2, 1fr) !important;
         gap: 10px !important;
     }
-    div[style*="grid-template-columns: repeat(3, 1fr)"] {
-        grid-template-columns: 1fr !important;
-        gap: 10px !important;
-    }
+    div[style*="grid-template-columns: repeat(3, 1fr)"],
+    div[style*="grid-template-columns: 2fr 1fr"],
+    div[style*="grid-template-columns: 1fr 1fr"],
     div[style*="minmax(320px, 1fr)"] {
         grid-template-columns: 1fr !important;
-        gap: 10px !important;
+        gap: 12px !important;
+    }
+    div[style*="min-width: 220px"],
+    div[style*="min-width:220px"],
+    div[style*="min-width: 240px"],
+    div[style*="min-width:240px"] {
+        min-width: 0 !important;
+        width: 100% !important;
     }
     table {
         display: block !important;
         max-width: 100% !important;
         overflow-x: auto !important;
+        white-space: nowrap !important;
         -webkit-overflow-scrolling: touch !important;
+    }
+}
+
+@keyframes mobileSheetSlideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0.6;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
     }
 }
 
@@ -1981,7 +2078,7 @@ body.copilot-open .header-copilot-cta {
 /* Extra small mobile screens (<= 380px, e.g. Samsung Galaxy A55 at 360px) */
 @media (max-width: 380px) {
     .header-container-pad {
-        padding: 4px 6px 0 !important;
+        padding: max(4px, env(safe-area-inset-top)) 6px 0 !important;
     }
     .clay-header-bar {
         padding: 4px 6px !important;
