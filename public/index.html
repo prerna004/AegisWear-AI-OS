@@ -12,15 +12,16 @@
     <title>AegisWear | AI-Native Fashion & E-Commerce Operating System</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/icons/icon-192.png">
-    <link rel="manifest" href="/manifest.json?v=19.0">
-    <link rel="stylesheet" href="/css/app.css?v=19.0">
+    <link rel="manifest" href="/manifest.json?v=20.0">
+    <link rel="stylesheet" href="/css/app.css?v=20.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <script>
-        // Force light fuchsia high-fashion theme default and purge any stale browser service worker caches
+        // Force light fuchsia high-fashion theme default on phones and purge stale service worker caches
         try {
-            const savedTheme = localStorage.getItem('aegis-theme') || 'light';
+            const isPhone = window.innerWidth <= 768;
+            const savedTheme = isPhone ? 'light' : (localStorage.getItem('aegis-theme') || 'light');
             document.documentElement.setAttribute('data-theme', savedTheme);
             document.documentElement.style.colorScheme = savedTheme;
             const savedAccent = localStorage.getItem('aegis-accent') || 'fuchsia';
@@ -299,8 +300,8 @@
                             <span id="mobile-search-icon"></span>
                         </button>
 
-                        <!-- Theme Toggle Button -->
-                        <button class="clay-btn-soft-circle" onclick="AegisApp.toggleTheme()" title="Toggle Light / Dark Mode">
+                        <!-- Theme Toggle Button (Desktop only) -->
+                        <button class="clay-btn-soft-circle theme-toggle-btn" onclick="AegisApp.toggleTheme()" title="Toggle Light / Dark Mode">
                             <span id="theme-btn-icon"></span>
                         </button>
 

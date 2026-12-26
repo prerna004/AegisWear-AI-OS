@@ -168,13 +168,11 @@ const HitlManager = {
 
     showToast(message, color = 'mint') {
         const toast = document.createElement('div');
-        toast.className = 'clay-card';
-        toast.style.cssText = `
-            position: fixed; top: 24px; right: 24px; z-index: 99999;
-            padding: 14px 22px; border-radius: 9999px; font-size: 13px; font-weight: 700;
-            color: var(--text-primary); display: flex; align-items: center; gap: 12px;
-            box-shadow: var(--clay-shadow-hover); background: #FFFFFF;
-        `;
+        toast.className = 'clay-card aegis-toast';
+        const isMobile = window.innerWidth <= 768;
+        toast.style.cssText = isMobile
+            ? `position: fixed; bottom: 78px; left: 12px; right: 12px; z-index: 99999; padding: 12px 16px; border-radius: 16px; font-size: 13px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 10px; box-shadow: var(--clay-shadow-hover); background: var(--clay-surface); border: 1px solid var(--clay-nav-border);`
+            : `position: fixed; top: 24px; right: 24px; z-index: 99999; padding: 14px 22px; border-radius: 9999px; font-size: 13px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 12px; box-shadow: var(--clay-shadow-hover); background: var(--clay-surface); border: 1px solid var(--clay-nav-border);`;
         const borderCol = color === 'mint' ? 'var(--clay-mint)' : color === 'coral' ? 'var(--clay-coral)' : color === 'lilac' ? 'var(--clay-lilac)' : 'var(--clay-butter)';
         toast.style.borderLeft = `6px solid ${borderCol}`;
         const iconName = color === 'coral' ? 'alertTriangle' : 'check';

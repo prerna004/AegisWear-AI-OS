@@ -145,7 +145,7 @@ const AgentsViewModule = {
                     </div>
                     <div class="clay-card" style="padding:18px; background:var(--clay-surface);">
                         <div style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Time Saved This Month</div>
-                        <div style="font-size:24px; font-weight:800; color:var(--clay-navy); margin-top:6px; font-family:var(--font-mono);">~184 Hours</div>
+                        <div style="font-size:24px; font-weight:800; color:var(--text-primary); margin-top:6px; font-family:var(--font-sans);">~184 Hours</div>
                         <div style="font-size:11px; color:var(--text-secondary); margin-top:4px;">Founder focuses on fashion design</div>
                     </div>
                     <div class="clay-card" style="padding:18px; background:var(--clay-surface);">

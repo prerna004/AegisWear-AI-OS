@@ -1697,7 +1697,8 @@ body.copilot-open .header-copilot-cta {
         flex-shrink: 0 !important;
     }
 
-    .palette-toggle-btn {
+    .palette-toggle-btn,
+    .theme-toggle-btn {
         display: none !important;
     }
 
@@ -2104,7 +2105,8 @@ body.copilot-open .header-copilot-cta {
         height: 30px !important;
         font-size: 10px !important;
     }
-    .palette-toggle-btn {
+    .palette-toggle-btn,
+    .theme-toggle-btn {
         display: none !important;
     }
 
