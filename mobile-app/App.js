@@ -68,6 +68,7 @@ export default function App() {
             databaseEnabled={true}
             sharedCookiesEnabled={true}
             thirdPartyCookiesEnabled={true}
+            cacheMode="LOAD_NO_CACHE"
             allowsBackForwardNavigationGestures={true}
             pullToRefreshEnabled={false}
             overScrollMode="never"
