@@ -1643,9 +1643,9 @@ body.copilot-open .header-copilot-cta {
         overscroll-behavior-y: contain !important;
     }
 
-    /* Mobile Header: Crisp, balanced & non-overflowing with Notch/Status-Bar Safe Area */
+    /* Mobile Header: Crisp, balanced & non-overflowing */
     .header-container-pad {
-        padding: max(6px, env(safe-area-inset-top)) 10px 0 !important;
+        padding: 6px 10px 0 !important;
     }
 
     .clay-header-bar {
@@ -2109,7 +2109,7 @@ body.copilot-open .header-copilot-cta {
 /* Extra small mobile screens (<= 380px, e.g. Samsung Galaxy A55 at 360px) */
 @media (max-width: 380px) {
     .header-container-pad {
-        padding: max(4px, env(safe-area-inset-top)) 6px 0 !important;
+        padding: 4px 6px 0 !important;
     }
     .clay-header-bar {
         padding: 4px 6px !important;
