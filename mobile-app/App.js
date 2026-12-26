@@ -45,7 +45,7 @@ export default function App() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <StatusBar style="light" backgroundColor="#FF3F6C" />
       <View style={styles.webViewWrapper}>
         {hasError ? (
@@ -92,7 +92,7 @@ export default function App() {
           </View>
         )}
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 

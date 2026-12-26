@@ -48,8 +48,8 @@ const CrmModule = {
                 </div>
 
                 <!-- Action Bar & Stats -->
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <div style="display:flex; gap:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
                         <button class="clay-btn clay-btn-white" onclick="CrmModule.openRouteIQModal()">
                             ${Icons.get('mapPin', 16, 'var(--clay-coral)')}
                             <span>Boutique Route Map</span>
